@@ -1716,7 +1716,7 @@ PutClientInServer(edict_t *ent)
 
 	if (client->pers.weapon)
 	{
-		client->ps.gunindex = gi.modelindex(client->pers.weapon->view_model);
+		client->ps.gunindex = client->pers.weapon ? gi.modelindex(client->pers.weapon->view_model) : 0;	//(none after a death)
 	}
 	else
 	{
