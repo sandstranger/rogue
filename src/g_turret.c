@@ -506,6 +506,16 @@ turret_driver_link(edict_t *self)
 	self->nextthink = level.time + FRAMETIME;
 
 	self->target_ent = G_PickTarget(self->target);
+
+	if (!self->target_ent)
+	{
+		/* the turret isn't there (left out at this skill, or gone): it crashed */
+		gi.dprintf("%s at %s: no turret %s\n", self->classname,
+				vtos(self->s.origin), self->target ? self->target : "");
+		G_FreeEdict(self);
+		return;
+	}
+
 	self->target_ent->owner = self;
 	self->target_ent->teammaster->owner = self;
 	VectorCopy(self->target_ent->s.angles, self->s.angles);
@@ -705,6 +715,16 @@ turret_brain_link(edict_t *self)
 	self->nextthink = level.time + FRAMETIME;
 
 	self->target_ent = G_PickTarget(self->target);
+
+	if (!self->target_ent)
+	{
+		/* the turret isn't there (left out at this skill, or gone): it crashed */
+		gi.dprintf("%s at %s: no turret %s\n", self->classname,
+				vtos(self->s.origin), self->target ? self->target : "");
+		G_FreeEdict(self);
+		return;
+	}
+
 	self->target_ent->owner = self;
 	self->target_ent->teammaster->owner = self;
 	VectorCopy(self->target_ent->s.angles, self->s.angles);
