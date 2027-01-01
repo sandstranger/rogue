@@ -472,6 +472,10 @@ HuntTarget(edict_t *self)
 	{
 		VectorSubtract(self->enemy->s.origin, self->s.origin, vec);
 	}
+	else
+	{
+		VectorClear(vec);
+	}
 
 	self->ideal_yaw = vectoyaw(vec);
 
@@ -544,7 +548,8 @@ FoundTarget(edict_t *self)
 	self->goalentity = self->movetarget = combatpoint;
 
 	/* run for it */
-	self->monsterinfo.run(self);
+	if (self->monsterinfo.run)
+		self->monsterinfo.run(self);
 }
 
 /*
